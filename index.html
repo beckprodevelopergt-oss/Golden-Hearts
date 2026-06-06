@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Hearts – Cuidado que Inspira Bienestar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #B8860B;
+  --gold-light: #D4A017;
+  --gold-pale: #F5EDD0;
+  --gold-ultra: #FAF5E8;
+  --dark: #2C2416;
+  --dark-mid: #4A3D28;
+  --warm-white: #FEFCF7;
+  --text: #3D3020;
+  --text-muted: #7A6A52;
+  --border: rgba(184,134,11,0.18);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--warm-white); color: var(--text); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 5%;
+  background: rgba(254,252,247,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+nav.scrolled { padding: 12px 5%; box-shadow: 0 2px 30px rgba(44,36,22,0.08); }
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo img { width: 38px; height: 38px; object-fit: contain; }
+.nav-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--dark); letter-spacing: 0.02em; }
+.nav-logo-text span { color: var(--gold); }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--gold); color: #fff !important; padding: 10px 24px; border-radius: 2px; }
+.nav-cta:hover { background: var(--dark) !important; }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-top: 80px; }
+.hero-left { padding: 80px 5% 80px 8%; display: flex; flex-direction: column; gap: 28px; }
+.hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; }
+.hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background: var(--gold); }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 5.2rem); font-weight: 300; line-height: 1.05; color: var(--dark); }
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-subtitle { font-size: 1.05rem; font-weight: 300; color: var(--text-muted); line-height: 1.75; max-width: 440px; }
+.hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.btn-primary { background: var(--gold); color: #fff; padding: 14px 36px; border: none; border-radius: 2px; font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.25s; display: inline-block; }
+.btn-primary:hover { background: var(--dark); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--dark); padding: 13px 32px; border: 1px solid var(--dark); border-radius: 2px; font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.25s; display: inline-block; }
+.btn-outline:hover { background: var(--dark); color: #fff; }
+.hero-stats { display: flex; gap: 40px; padding-top: 20px; border-top: 1px solid var(--border); margin-top: 8px; }
+.stat-item { display: flex; flex-direction: column; gap: 4px; }
+.stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.hero-right { position: relative; height: 100vh; overflow: hidden; }
+.hero-right::before { content:''; position: absolute; inset:0; z-index:1; background: linear-gradient(to right, var(--warm-white) 0%, transparent 20%); }
+.hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-badge { position: absolute; bottom: 60px; left: 40px; z-index: 2; background: var(--dark); color: var(--gold-pale); padding: 20px 28px; border-radius: 4px; max-width: 220px; }
+.hero-badge-icon { font-size: 1.5rem; margin-bottom: 8px; }
+.hero-badge-text { font-size: 0.78rem; font-weight: 300; line-height: 1.6; color: rgba(245,237,208,0.85); }
+.hero-badge-text strong { display: block; font-size: 0.88rem; font-weight: 500; color: var(--gold-light); margin-bottom: 2px; }
+
+/* SECTIONS */
+section { padding: 100px 5%; }
+.section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.section-label::before { content:''; display:block; width:32px; height:1px; background: var(--gold); }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: 1.15; color: var(--dark); }
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* MISSION */
+.mission-section { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+.mission-half { padding: 80px 7%; display: flex; flex-direction: column; gap: 20px; }
+.mission-half:first-child { border-right: 1px solid rgba(184,134,11,0.2); }
+.mission-tag { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.mission-heading { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; color: var(--gold-pale); line-height: 1.2; }
+.mission-text { font-size: 1rem; font-weight: 300; line-height: 1.8; color: rgba(245,237,208,0.7); }
+
+/* SERVICES */
+.services-section { background: var(--gold-ultra); }
+.services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 64px; }
+.services-intro { font-size: 1rem; font-weight: 300; color: var(--text-muted); line-height: 1.75; }
+.pillars-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; background: var(--border); }
+.pillar-card { background: var(--warm-white); padding: 32px 24px; display: flex; flex-direction: column; gap: 14px; transition: all 0.3s; cursor: default; }
+.pillar-card:hover { background: var(--dark); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44,36,22,0.2); z-index: 1; position: relative; }
+.pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--border); line-height: 1; transition: color 0.3s; }
+.pillar-card:hover .pillar-num { color: rgba(184,134,11,0.4); }
+.pillar-name { font-size: 0.85rem; font-weight: 500; line-height: 1.4; color: var(--dark); transition: color 0.3s; }
+.pillar-card:hover .pillar-name { color: var(--gold-pale); }
+.pillar-desc { font-size: 0.78rem; font-weight: 300; color: var(--text-muted); line-height: 1.6; transition: color 0.3s; }
+.pillar-card:hover .pillar-desc { color: rgba(245,237,208,0.65); }
+
+/* GALLERY */
+.gallery-section { padding: 0; }
+.gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 4px; }
+.gallery-item { overflow: hidden; position: relative; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-overlay { position: absolute; inset:0; background: linear-gradient(to top, rgba(44,36,22,0.5) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* VALUE */
+.value-section { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.value-image-wrap { position: relative; }
+.value-image-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px; }
+.value-quote-badge { position: absolute; bottom: -28px; right: -28px; background: var(--gold); padding: 28px 32px; max-width: 280px; border-radius: 2px; }
+.value-quote-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: #fff; line-height: 1.5; }
+.value-content { display: flex; flex-direction: column; gap: 32px; }
+.value-cards { display: flex; flex-direction: column; gap: 20px; }
+.value-card { display: flex; gap: 20px; align-items: flex-start; padding: 24px; border: 1px solid var(--border); border-radius: 2px; transition: all 0.3s; }
+.value-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(184,134,11,0.1); transform: translateX(4px); }
+.value-card-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--gold-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.value-card-content h4 { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.05em; color: var(--dark); margin-bottom: 6px; text-transform: uppercase; }
+.value-card-content p { font-size: 0.88rem; font-weight: 300; color: var(--text-muted); line-height: 1.65; }
+
+/* COSTS */
+.costs-section { background: var(--gold-ultra); }
+.costs-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; margin-top: 60px; }
+.costs-highlights { display: flex; flex-direction: column; gap: 24px; }
+.cost-highlight { display: flex; gap: 20px; align-items: flex-start; }
+.cost-highlight-bar { width: 3px; background: var(--gold); align-self: stretch; border-radius: 2px; flex-shrink: 0; }
+.cost-highlight h4 { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dark); margin-bottom: 4px; }
+.cost-highlight p { font-size: 0.88rem; font-weight: 300; color: var(--text-muted); line-height: 1.6; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+thead tr { background: var(--dark); }
+thead th { padding: 14px 20px; text-align: left; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-pale); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+tbody tr:hover { background: rgba(184,134,11,0.05); }
+tbody td { padding: 14px 20px; color: var(--text); font-weight: 300; }
+.tag-tipo { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; }
+.tag-fijo { background: rgba(184,134,11,0.12); color: var(--gold); }
+.tag-variable { background: rgba(44,36,22,0.08); color: var(--dark-mid); }
+.tag-ingreso { background: rgba(34,120,60,0.1); color: #22783C; }
+
+/* PROMO */
+.promo-section { padding: 80px 5%; }
+.promo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); }
+.promo-card { background: var(--warm-white); padding: 40px 28px; display: flex; flex-direction: column; gap: 14px; transition: all 0.3s; }
+.promo-card:hover { background: var(--gold); cursor: default; }
+.promo-card:hover .promo-num, .promo-card:hover h4, .promo-card:hover p { color: #fff; }
+.promo-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold-pale); line-height:1; transition: color 0.3s; }
+.promo-card h4 { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dark); transition: color 0.3s; }
+.promo-card p { font-size: 0.85rem; font-weight: 300; color: var(--text-muted); line-height: 1.65; transition: color 0.3s; }
+
+/* CONTACT */
+.contact-section { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+.contact-info { padding: 80px 7%; display: flex; flex-direction: column; gap: 32px; border-right: 1px solid rgba(184,134,11,0.15); }
+.contact-info-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.contact-title { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold-pale); line-height: 1.15; }
+.contact-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: rgba(245,237,208,0.6); line-height: 1.6; }
+.contact-items { display: flex; flex-direction: column; gap: 20px; }
+.contact-item { display: flex; gap: 14px; align-items: flex-start; }
+.contact-item-icon { width: 36px; height: 36px; flex-shrink:0; border: 1px solid rgba(184,134,11,0.3); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--gold); }
+.contact-item-text { display: flex; flex-direction: column; gap: 2px; }
+.contact-item-text span:first-child { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.contact-item-text span:last-child { font-size: 0.9rem; font-weight: 300; color: rgba(245,237,208,0.75); }
+.contact-form-wrap { padding: 80px 7%; }
+.form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--gold-pale); margin-bottom: 32px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field.full { grid-column: span 2; }
+.form-field label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.form-field input, .form-field select, .form-field textarea { background: rgba(255,255,255,0.06); border: 1px solid rgba(184,134,11,0.25); color: var(--gold-pale); padding: 12px 16px; font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300; border-radius: 2px; outline: none; transition: border-color 0.2s; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
+.form-field textarea { resize: vertical; min-height: 100px; }
+.form-field select option { background: var(--dark); color: var(--gold-pale); }
+.form-submit { grid-column: span 2; background: var(--gold); color: #fff; padding: 14px 36px; border: none; border-radius: 2px; font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; width: 100%; margin-top: 8px; }
+.form-submit:hover { background: var(--gold-light); }
+
+/* FOOTER */
+footer { background: #1A1409; padding: 40px 5%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(184,134,11,0.15); }
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-brand img { width: 30px; opacity: 0.8; }
+.footer-brand-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--gold-pale); }
+.footer-copy { font-size: 0.78rem; font-weight: 300; color: rgba(245,237,208,0.4); letter-spacing: 0.05em; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+.fade-up { opacity:0; }
+.fade-up.visible { animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.1s !important; }
+.delay-2 { animation-delay: 0.22s !important; }
+.delay-3 { animation-delay: 0.34s !important; }
+.delay-4 { animation-delay: 0.46s !important; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 55vw; }
+  .hero-right::before { background: linear-gradient(to bottom, var(--warm-white) 0%, transparent 30%); }
+  .mission-section { grid-template-columns: 1fr; }
+  .mission-half:first-child { border-right: none; border-bottom: 1px solid rgba(184,134,11,0.2); }
+  .pillars-grid { grid-template-columns: repeat(2,1fr); }
+  .value-section { grid-template-columns: 1fr; }
+  .value-image-wrap { order: -1; }
+  .value-quote-badge { right: 16px; bottom: -20px; }
+  .costs-grid { grid-template-columns: 1fr; }
+  .promo-grid { grid-template-columns: 1fr 1fr; }
+  .contact-section { grid-template-columns: 1fr; }
+  .contact-info { border-right: none; border-bottom: 1px solid rgba(184,134,11,0.15); }
+  .services-header { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item.tall { grid-row: span 1; }
+  nav { padding: 14px 4%; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <img src="images/icon.png" alt="Golden Hearts">
+    <span class="nav-logo-text">Golden <span>Hearts</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#ambiente">Ambiente</a></li>
+    <li><a href="#familias">Familias</a></li>
+    <li><a href="#costos">Costos</a></li>
+    <li><a href="#contacto" class="nav-cta">Contáctenos</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-up">Centro de Cuidado de Día para Adultos Mayores</div>
+    <h1 class="hero-title fade-up delay-1">Cuidado que<br><em>Inspira</em><br>Bienestar</h1>
+    <p class="hero-subtitle fade-up delay-2">Brindamos atención integral, segura y humana durante el día — promoviendo bienestar físico, emocional y social para cada adulto mayor.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#contacto" class="btn-primary">Conoce más</a>
+      <a href="#servicios" class="btn-outline">Nuestros servicios</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">Pilares de calidad</span></div>
+      <div class="stat-item"><span class="stat-number">6</span><span class="stat-label">Áreas de cuidado</span></div>
+      <div class="stat-item"><span class="stat-number">24/7</span><span class="stat-label">Disponibles para familias</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="images/foto1.jpg" alt="Cuidado personalizado Golden Hearts">
+    <div class="hero-badge">
+      <div class="hero-badge-icon">🏡</div>
+      <div class="hero-badge-text"><strong>Un hogar durante el día</strong>Trato digno, cálido y respetuoso cada jornada.</div>
+    </div>
+  </div>
+</section>
+
+<section class="mission-section" id="nosotros">
+  <div class="mission-half">
+    <span class="mission-tag">Nuestra misión</span>
+    <h2 class="mission-heading">Atención integral con <em style="font-style:italic">corazón</em></h2>
+    <p class="mission-text">Brindar atención integral, segura y humana a adultos mayores durante el día, promoviendo bienestar físico, emocional y social. Cada persona merece ser conocida, respetada y cuidada con amor genuino.</p>
+  </div>
+  <div class="mission-half">
+    <span class="mission-tag">Nuestra visión</span>
+    <h2 class="mission-heading">Referentes de <em style="font-style:italic">confianza</em></h2>
+    <p class="mission-text">Ser un centro reconocido por su calidad de atención, profesionalismo y confianza familiar. Crecer con sostenibilidad sin comprometer jamás la calidez humana que nos define.</p>
+  </div>
+</section>
+
+<section class="services-section" id="servicios">
+  <div class="services-header">
+    <div>
+      <div class="section-label">10 pilares de atención</div>
+      <h2 class="section-title">Calidad en <em>cada detalle</em></h2>
+    </div>
+    <p class="services-intro">Nuestro modelo de atención se sustenta en diez pilares fundamentales que garantizan bienestar integral: físico, cognitivo, emocional y administrativo.</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar-card"><div class="pillar-num">01</div><div class="pillar-name">Atención centrada en la persona</div><div class="pillar-desc">Trato digno, conocimiento de historia y rutinas, promoción de autonomía.</div></div>
+    <div class="pillar-card"><div class="pillar-num">02</div><div class="pillar-name">Personal capacitado</div><div class="pillar-desc">Cuidadores con formación en geriatría, supervisión profesional y manejo de emergencias.</div></div>
+    <div class="pillar-card"><div class="pillar-num">03</div><div class="pillar-name">Seguridad e infraestructura</div><div class="pillar-desc">Rampas, pisos antideslizantes, áreas de descanso y protocolos de emergencia.</div></div>
+    <div class="pillar-card"><div class="pillar-num">04</div><div class="pillar-name">Estimulación y bienestar</div><div class="pillar-desc">Ejercicio, estimulación cognitiva, terapia ocupacional y actividades recreativas.</div></div>
+    <div class="pillar-card"><div class="pillar-num">05</div><div class="pillar-name">Alimentación adecuada</div><div class="pillar-desc">Menús balanceados, adaptaciones para enfermedades crónicas e hidratación supervisada.</div></div>
+    <div class="pillar-card"><div class="pillar-num">06</div><div class="pillar-name">Comunicación familiar</div><div class="pillar-desc">Informes frecuentes, canales de emergencia y participación familiar en decisiones.</div></div>
+    <div class="pillar-card"><div class="pillar-num">07</div><div class="pillar-name">Ambiente emocional positivo</div><div class="pillar-desc">Prevención del aislamiento, respeto a la privacidad y promoción de autoestima.</div></div>
+    <div class="pillar-card"><div class="pillar-num">08</div><div class="pillar-name">Buena administración</div><div class="pillar-desc">Control financiero organizado, expedientes claros y planes de crecimiento sostenibles.</div></div>
+    <div class="pillar-card"><div class="pillar-num">09</div><div class="pillar-name">Reputación y confianza</div><div class="pillar-desc">La recomendación de familias satisfechas es clave. Estándares altos de limpieza y trato.</div></div>
+    <div class="pillar-card"><div class="pillar-num">10</div><div class="pillar-name">Adaptación al contexto</div><div class="pillar-desc">Accesibilidad económica, horarios flexibles, sensibilidad cultural y transporte.</div></div>
+  </div>
+</section>
+
+<section class="gallery-section" id="ambiente">
+  <div class="gallery-grid">
+    <div class="gallery-item tall"><img src="images/foto3.jpg" alt="Actividades grupales"><div class="gallery-overlay"></div></div>
+    <div class="gallery-item"><img src="images/foto2.jpg" alt="Atención profesional"><div class="gallery-overlay"></div></div>
+    <div class="gallery-item"><img src="images/foto4.jpg" alt="Ambiente cálido"><div class="gallery-overlay"></div></div>
+    <div class="gallery-item"><img src="images/foto5.jpg" alt="Bienestar emocional"><div class="gallery-overlay"></div></div>
+    <div class="gallery-item"><img src="images/foto6.jpg" alt="Vida activa"><div class="gallery-overlay"></div></div>
+  </div>
+</section>
+
+<section style="padding: 100px 5%;" id="familias">
+  <div class="value-section">
+    <div class="value-image-wrap">
+      <img src="images/foto1.jpg" alt="Atención Golden Hearts">
+      <div class="value-quote-badge"><p class="value-quote-text">"Porque cada adulto mayor merece vivir con dignidad, alegría y amor."</p></div>
+    </div>
+    <div class="value-content">
+      <div>
+        <div class="section-label">Para familias</div>
+        <h2 class="section-title">La tranquilidad que <em>merecen</em></h2>
+      </div>
+      <p style="font-size:0.95rem;font-weight:300;color:var(--text-muted);line-height:1.75;">Atendemos a familias con adultos mayores que requieren supervisión parcial o apoyo durante el horario laboral. Nuestro equipo se convierte en una extensión de su familia.</p>
+      <div class="value-cards">
+        <div class="value-card"><div class="value-card-icon">🛡️</div><div class="value-card-content"><h4>Ambiente Seguro</h4><p>Infraestructura adaptada, protocolos de emergencia y supervisión profesional constante.</p></div></div>
+        <div class="value-card"><div class="value-card-icon">💛</div><div class="value-card-content"><h4>Atención Personalizada</h4><p>Conocemos la historia, gustos y necesidades de cada adulto mayor. Trato digno y cálido.</p></div></div>
+        <div class="value-card"><div class="value-card-icon">🌟</div><div class="value-card-content"><h4>Calidad de Vida</h4><p>Programas físicos, cognitivos y emocionales activos que hacen la diferencia cada día.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="costs-section" id="costos">
+  <div class="section-label">Modelo financiero</div>
+  <h2 class="section-title">Sostenibilidad financiera = <em>calidad humana</em></h2>
+  <div class="costs-grid">
+    <div class="costs-highlights">
+      <div class="cost-highlight"><div class="cost-highlight-bar"></div><div><h4>Capacidad controlada</h4><p>Mantenemos ocupación según el personal disponible para garantizar atención de calidad.</p></div></div>
+      <div class="cost-highlight"><div class="cost-highlight-bar"></div><div><h4>Fondo de emergencia</h4><p>Reserva operativa para imprevistos sin comprometer la continuidad del servicio.</p></div></div>
+      <div class="cost-highlight"><div class="cost-highlight-bar"></div><div><h4>Servicios diversificados</h4><p>Ampliamos la oferta para aumentar ingresos y reducir dependencia de una sola fuente.</p></div></div>
+      <div class="cost-highlight"><div class="cost-highlight-bar"></div><div><h4>Monitoreo de satisfacción</h4><p>Evaluación continua de la experiencia familiar como indicador principal de calidad.</p></div></div>
+    </div>
+    <div class="costs-table-wrap">
+      <table>
+        <thead><tr><th>Concepto</th><th>Tipo</th><th>Rango (Q)</th></tr></thead>
+        <tbody>
+          <tr><td>Alquiler / Infraestructura</td><td><span class="tag-tipo tag-fijo">Fijo</span></td><td>Q8,000 – Q20,000</td></tr>
+          <tr><td>Salarios</td><td><span class="tag-tipo tag-fijo">Fijo</span></td><td>Q15,000 – Q40,000</td></tr>
+          <tr><td>Alimentación</td><td><span class="tag-tipo tag-variable">Variable</span></td><td>Q2,000 – Q8,000</td></tr>
+          <tr><td>Material Recreativo</td><td><span class="tag-tipo tag-variable">Variable</span></td><td>Q500 – Q2,000</td></tr>
+          <tr><td>Servicios Básicos</td><td><span class="tag-tipo tag-fijo">Fijo</span></td><td>Q1,000 – Q3,000</td></tr>
+          <tr><td><strong>Mensualidad por usuario</strong></td><td><span class="tag-tipo tag-ingreso">Ingreso</span></td><td><strong>Q1,500 – Q5,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="promo-section">
+  <div class="section-label" style="margin-bottom:16px">Estrategias de promoción</div>
+  <h2 class="section-title" style="margin-bottom:48px">Cómo nos <em>damos a conocer</em></h2>
+  <div class="promo-grid">
+    <div class="promo-card"><div class="promo-num">01</div><h4>Redes Sociales</h4><p>Contenido inspirador y testimonios reales en Facebook e Instagram para conectar con familias.</p></div>
+    <div class="promo-card"><div class="promo-num">02</div><h4>Alianzas Médicas</h4><p>Colaboración con médicos, clínicas y hospitales de la comunidad como red de referidos.</p></div>
+    <div class="promo-card"><div class="promo-num">03</div><h4>Boca a Boca</h4><p>Las familias satisfechas son nuestros mejores embajadores. La confianza se construye con hechos.</p></div>
+    <div class="promo-card"><div class="promo-num">04</div><h4>Comunidad</h4><p>Participación activa en eventos locales, ferias de salud y jornadas de bienestar comunitario.</p></div>
+  </div>
+</section>
+
+<section class="contact-section" id="contacto">
+  <div class="contact-info">
+    <span class="contact-info-label">Contáctenos</span>
+    <h2 class="contact-title">Hablemos sobre el cuidado que merece su familia</h2>
+    <p class="contact-tagline">"Porque cada adulto mayor merece vivir con dignidad, alegría y amor."</p>
+    <div class="contact-items">
+      <div class="contact-item"><div class="contact-item-icon">📍</div><div class="contact-item-text"><span>Ubicación</span><span>Guatemala</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">📞</div><div class="contact-item-text"><span>Teléfono</span><span>+502 0000-0000</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">✉️</div><div class="contact-item-text"><span>Correo</span><span>info@goldenhearts.gt</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🕐</div><div class="contact-item-text"><span>Horario</span><span>Lunes a Viernes · 7:00 – 17:00</span></div></div>
+    </div>
+    <img src="images/logo.png" alt="Golden Hearts" style="width:140px;opacity:0.85;margin-top:16px;">
+  </div>
+  <div class="contact-form-wrap">
+    <h3 class="form-title">Solicitar información</h3>
+    <div class="form-grid">
+      <div class="form-field"><label>Nombre completo</label><input type="text" placeholder="Su nombre"></div>
+      <div class="form-field"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+502 0000-0000"></div>
+      <div class="form-field"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+      <div class="form-field"><label>Servicio de interés</label><select><option value="">Seleccione...</option><option>Cuidado diurno completo</option><option>Medio tiempo</option><option>Evaluación inicial</option><option>Información general</option></select></div>
+      <div class="form-field full"><label>Mensaje</label><textarea placeholder="Cuéntenos sobre las necesidades de su familiar..."></textarea></div>
+      <button class="form-submit">Enviar solicitud</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <img src="images/icon.png" alt="Golden Hearts">
+    <span class="footer-brand-text">Golden Hearts</span>
+  </div>
+  <span class="footer-copy">© 2025 Golden Hearts · Cuidado que Inspira Bienestar</span>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
